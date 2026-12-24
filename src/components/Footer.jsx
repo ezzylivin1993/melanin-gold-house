@@ -14,7 +14,7 @@ export default function Footer() {
     <footer className="on-dark bg-obsidian text-alabaster">
       <div className="mx-auto grid max-w-7xl gap-14 px-5 py-20 md:px-10 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
-          <p className="font-display text-2xl tracking-[0.2em] sm:text-3xl">HOUSE OF <span className="text-gold">GOLD</span></p>
+          <p className="font-display text-2xl tracking-[0.2em] sm:text-3xl">MINAH’S <span className="text-gold">GOLD</span> HOUSE</p>
           <p className="eyebrow mt-1 !text-[0.6rem] !tracking-[0.5em] text-mist">Philadelphia, PA</p>
           <p className="mt-8 max-w-sm text-base leading-relaxed text-mist">
             Fine jewelry in solid gold, set with laboratory-grown diamonds in the colors you choose. Made to order in Philadelphia, made to be worn every day.
@@ -66,7 +66,7 @@ export default function Footer() {
       </div>
       <div className="border-t border-mist/20">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-sm text-mist md:flex-row md:justify-between md:px-10">
-          <p>© {new Date().getFullYear()} House of Gold · Philadelphia, PA. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Minah’s Gold House · Philadelphia, PA. All rights reserved.</p>
           <p>Lab-grown diamonds are real diamonds, grown in a laboratory.</p>
         </div>
       </div>

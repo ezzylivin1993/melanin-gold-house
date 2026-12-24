@@ -161,7 +161,7 @@ export default function Home() {
             <p className="eyebrow text-gold">The house · Philadelphia, PA</p>
             <h2 className="mt-5 font-display text-4xl leading-tight md:text-6xl">Gold that was made <em className="text-gold">for your glow.</em></h2>
             <p className="mt-8 text-lg leading-relaxed text-mist">
-              House of Gold is a Philadelphia fine jewelry house. We design everyday fine jewelry in solid gold that celebrate rich, radiant skin: low-profile, snag-free and set with color you choose.
+              Minah’s Gold House is a Philadelphia fine jewelry house. We design everyday fine jewelry in solid gold that celebrate rich, radiant skin: low-profile, snag-free and set with color you choose.
             </p>
             <p className="mt-5 text-lg leading-relaxed text-mist">
               Every diamond is grown in a laboratory: chemically identical to a mined diamond, ethically sourced and set by hand to order.

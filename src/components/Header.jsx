@@ -49,8 +49,8 @@ export default function Header() {
             <span className="eyebrow hidden sm:inline">{menu ? "Close" : "Menu"}</span>
           </button>
 
-          <Link to="/" className="justify-self-center text-center" aria-label="House of Gold, home">
-            <span className="block whitespace-nowrap font-display text-[0.95rem] tracking-[0.1em] min-[420px]:text-lg min-[420px]:tracking-[0.16em] sm:text-2xl md:text-3xl md:tracking-[0.26em]">HOUSE OF <span className="text-bronze">GOLD</span></span>
+          <Link to="/" className="justify-self-center text-center" aria-label="Minah’s Gold House, home">
+            <span className="block whitespace-nowrap font-display text-[0.95rem] tracking-[0.1em] min-[420px]:text-lg min-[420px]:tracking-[0.16em] sm:text-2xl md:text-3xl md:tracking-[0.26em]">MINAH’S <span className="text-bronze">GOLD</span> HOUSE</span>
             <span className="eyebrow block !text-[0.55rem] !tracking-[0.5em] text-ash">Philadelphia</span>
           </Link>
 

@@ -5,7 +5,7 @@ import { useWishlist } from "../lib/wishlist";
 import { productBySlug, money } from "../data/shop";
 
 export default function Saved() {
-  useTitle("Saved pieces", "The pieces you have saved at House of Gold.");
+  useTitle("Saved pieces", "The pieces you have saved at Minah’s Gold House.");
   const { slugs } = useWishlist();
   const list = slugs.map(productBySlug).filter(Boolean);
   const total = list.reduce((n, p) => n + p.price, 0);

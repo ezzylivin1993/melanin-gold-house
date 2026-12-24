@@ -1,4 +1,4 @@
-# House of Gold
+# Minah’s Gold House
 
 Storefront (React + Vite + Tailwind 4) with serverless API routes (`/api/*`) backed by MongoDB. Built for Vercel.
 

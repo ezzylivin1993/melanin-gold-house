@@ -1,6 +1,6 @@
 # Project notes
 
-House of Gold (Philadelphia, PA): luxury fine-jewelry shop. Copy says "pieces"/"jewelry"; USD prices; no animal pendants or birthstones.
+Minah’s Gold House (Philadelphia, PA): luxury fine-jewelry shop. Copy says "pieces"/"jewelry"; USD prices; no animal pendants or birthstones.
 
 ## Stack
 Vite + React 19 + Tailwind v4 (tokens in `src/index.css` @theme; fonts Bodoni Moda + Jost). `icon:<lucide-name>` imports are resolved by `tools/icon-plugin.js`. API: Vercel serverless function `api/[...path].js` -> `server/handler.js`, MongoDB via `server/db.js` (needs `MONGODB_URI`). See README.md.
@@ -12,5 +12,5 @@ Vite + React 19 + Tailwind v4 (tokens in `src/index.css` @theme; fonts Bodoni Mo
 - Serverless: no local disk, no in-memory state; await all work (emails) before responding; rate limits live in MongoDB.
 - Payment is not taken on site; a payment link is emailed manually.
 - Client state in localStorage: bag `mgh-bag-v1`, saved `mgh-saved-v1`, recent `mgh-recent-v1`; staff token in sessionStorage.
-- Order numbers look like `HOG-XXXXXX`.
-- Karat: every listed price is the 14k price. KARATS/karatPrice in src/data/shop.js set the multipliers (placeholders). The server recomputes price from the item's karat. 24k is yellow only. Brand name is House of Gold; order numbers look like HOG-XXXXXX.
+- Order numbers look like `MGH-XXXXXX`.
+- Karat: every listed price is the 14k price. KARATS/karatPrice in src/data/shop.js set the multipliers (placeholders). The server recomputes price from the item's karat. 24k is yellow only. Brand name is Minah’s Gold House; order numbers look like MGH-XXXXXX.

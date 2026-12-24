@@ -66,7 +66,7 @@ function ProductView({ product }) {
       "@context": "https://schema.org", "@type": "Product",
       name: product.name, description: product.description,
       image: new URL(product.image, window.location.origin).href,
-      brand: { "@type": "Brand", name: "House of Gold" },
+      brand: { "@type": "Brand", name: "Minah’s Gold House" },
       offers: { "@type": "Offer", priceCurrency: "USD", price: product.price, availability: "https://schema.org/PreOrder", url: window.location.href },
     });
     document.head.appendChild(el);

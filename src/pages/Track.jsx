@@ -12,7 +12,7 @@ export default function Track() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  useEffect(() => { document.title = "Track your order — House of Gold"; }, []);
+  useEffect(() => { document.title = "Track your order — Minah’s Gold House"; }, []);
 
   async function submit(e) {
     e.preventDefault();
@@ -35,7 +35,7 @@ export default function Track() {
       <form onSubmit={submit} className="mt-10 grid gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor="t-num" className="field-label">Order number</label>
-          <input id="t-num" required value={num} onChange={(e) => setNum(e.target.value)} className="field" placeholder="HOG-XXXXXX" autoComplete="off" />
+          <input id="t-num" required value={num} onChange={(e) => setNum(e.target.value)} className="field" placeholder="MGH-XXXXXX" autoComplete="off" />
         </div>
         <div>
           <label htmlFor="t-email" className="field-label">Email</label>

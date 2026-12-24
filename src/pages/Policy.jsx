@@ -5,7 +5,7 @@ const docs = {
   shipping: {
     title: "Shipping Policy",
     body: [
-      ["Made to order", "Every House of Gold piece is made for you in Philadelphia and ships in approximately 3–4 weeks."],
+      ["Made to order", "Every Minah’s Gold House piece is made for you in Philadelphia and ships in approximately 3–4 weeks."],
       ["Insured delivery", "All parcels are fully insured and require a signature on delivery. Insured delivery is complimentary on every order."],
       ["Tracking", "We email you a tracking link on the day your piece ships. You can also follow your order on our Track Order page with your order number and email address."],
     ],

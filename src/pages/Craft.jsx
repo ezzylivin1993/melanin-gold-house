@@ -11,7 +11,7 @@ const steps = [
 ];
 
 export default function Craft() {
-  useTitle("Our Story", "How House of Gold designs and makes solid gold jewelry with lab-grown diamonds in Philadelphia.");
+  useTitle("Our Story", "How Minah’s Gold House designs and makes solid gold jewelry with lab-grown diamonds in Philadelphia.");
   return (
     <>
       <section className="on-dark relative isolate overflow-hidden bg-obsidian text-alabaster">
@@ -20,7 +20,7 @@ export default function Craft() {
         <div className="mx-auto max-w-7xl px-5 py-32 md:px-10 md:py-48">
           <p className="eyebrow rise text-gold">Our story</p>
           <h1 className="rise rise-2 mt-5 max-w-4xl font-display text-5xl leading-[1.05] md:text-8xl">Made slowly, <em className="text-gold">on purpose.</em></h1>
-          <p className="rise rise-3 mt-8 max-w-xl text-lg leading-relaxed text-mist md:text-xl">House of Gold is a Philadelphia fine jewelry house, made for everyday gold that glows on rich, radiant skin.</p>
+          <p className="rise rise-3 mt-8 max-w-xl text-lg leading-relaxed text-mist md:text-xl">Minah’s Gold House is a Philadelphia fine jewelry house, made for everyday gold that glows on rich, radiant skin.</p>
         </div>
       </section>
 
@@ -40,7 +40,7 @@ export default function Craft() {
           </Reveal>
           <Reveal delay={120} className="space-y-6 text-lg leading-relaxed text-ash">
             {CRAFT_NOTE.map((t) => <p key={t}>{t}</p>)}
-            <p className="font-display text-xl italic text-obsidian">— The House of Gold workshop, Philadelphia</p>
+            <p className="font-display text-xl italic text-obsidian">— The Minah’s Gold House workshop, Philadelphia</p>
           </Reveal>
         </div>
       </section>
