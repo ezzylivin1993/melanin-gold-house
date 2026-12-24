@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const BASE = "Melanin Gold House";
+const BASE = "House of Gold";
 
 // Sets the tab title and meta description for the current page.
 export default function useTitle(title, description) {

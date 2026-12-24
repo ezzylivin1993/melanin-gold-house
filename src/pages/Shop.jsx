@@ -34,7 +34,7 @@ function Group({ legend, name, value, options, onChange }) {
 export default function Shop() {
   const [params, setParams] = useSearchParams();
   const [show, setShow] = useState(false);
-  useTitle("The Collection", "Shop made-to-order fine jewelry in solid 14k gold with lab-grown diamonds. Filter by collection, price and metal.");
+  useTitle("The Collection", "Shop made-to-order fine jewelry in solid gold with lab-grown diamonds. Filter by collection, price and metal.");
   const q = params.get("q") || "";
   const sort = params.get("sort") || "featured";
   const f = {

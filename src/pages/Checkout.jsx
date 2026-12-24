@@ -68,7 +68,7 @@ export default function Checkout() {
         note: [v.note.trim(), ...items.filter((i) => i.gift).map((i) => `Gift note for ${i.name}: ${i.gift}`)].filter(Boolean).join("\n"),
         address: { line1: v.line1, line2: v.line2, city: v.city, postcode: v.postcode, country: v.country },
         promo: promo?.code || "",
-        items: items.map((i) => ({ slug: i.slug, metal: i.metal, stone: i.stone, length: i.length, qty: i.qty })),
+        items: items.map((i) => ({ slug: i.slug, karat: i.karat, metal: i.metal, stone: i.stone, length: i.length, qty: i.qty })),
         trackBase: window.location.origin + import.meta.env.BASE_URL.replace(/\/$/, "") + "/track",
       });
       const summary = { number: res.order_number, total: res.subtotal, email: v.email, name: v.name };

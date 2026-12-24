@@ -4,7 +4,7 @@ import { getDb, now, ser } from "./db.js";
 import { login, logout, staffFromRequest } from "./auth.js";
 import { sendMail, esc } from "./mail.js";
 // One source of truth for prices: the same catalog the storefront uses.
-import { STATUS_STEPS, productBySlug, promoDiscount } from "../src/data/shop.js";
+import { STATUS_STEPS, KARATS, DEFAULT_KARAT, karatPrice, productBySlug, promoDiscount } from "../src/data/shop.js";
 
 const STATUSES = [...STATUS_STEPS.map((s) => s.id), "cancelled"];
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -54,7 +54,7 @@ function confirmationHtml(order, link) {
   const rows = order.items.map((i) =>
     `<tr><td style="padding:6px 0">${esc(i.name)}<br><span style="color:#666;font-size:13px">${esc(i.metal)} · ${esc(i.stone)}${i.length ? " · " + esc(i.length) : ""} · Qty ${i.qty}</span></td><td style="padding:6px 0;text-align:right">$${(i.price * i.qty).toLocaleString("en-US")}</td></tr>`).join("");
   return `<div style="font-family:Georgia,serif;max-width:560px;margin:auto;color:#111">
-    <h1 style="font-weight:400;letter-spacing:.04em">Melanin Gold House</h1>
+    <h1 style="font-weight:400;letter-spacing:.04em">House of Gold</h1>
     <p>Dear ${esc(order.name)},</p>
     <p>Thank you — we have received your order <strong>${esc(order.order_number)}</strong>.</p>
     <p>Every piece is made to order in Philadelphia, cast, set and finished by hand, which takes approximately 3&ndash;4 weeks before insured dispatch. We will email you a secure payment link, and again when your piece ships.</p>
@@ -66,7 +66,7 @@ function confirmationHtml(order, link) {
 }
 
 const shippedHtml = (o) => `<div style="font-family:Georgia,serif;max-width:560px;margin:auto;color:#111">
-  <h1 style="font-weight:400">Melanin Gold House</h1><p>Dear ${esc(o.name)},</p>
+  <h1 style="font-weight:400">House of Gold</h1><p>Dear ${esc(o.name)},</p>
   <p>Your piece is finished and on its way, fully insured and signature required.</p>
   ${o.tracking_number ? `<p>Tracking number: <strong>${esc(o.tracking_number)}</strong></p>` : ""}
   ${String(o.tracking_url).startsWith("https://") ? `<p><a href="${esc(o.tracking_url)}" style="color:#111">Follow your parcel</a></p>` : ""}</div>`;
@@ -89,8 +89,10 @@ const routes = {
       const p = productBySlug(String(it?.slug || ""));
       if (!p) throw new HttpError(400, "One of the pieces in your bag is no longer available.");
       const qty = Math.max(1, Math.min(10, parseInt(it.qty, 10) || 1));
-      subtotal += p.price * qty; // prices always come from the catalog, never the browser
-      return { slug: p.slug, name: p.shortName || p.name, metal: clip(it.metal, 40), stone: clip(it.stone, 90), length: clip(it.length, 40), qty, price: p.price };
+      const karat = KARATS.some((k) => k.id === it.karat) ? it.karat : DEFAULT_KARAT;
+      const price = karatPrice(p.price, karat);
+      subtotal += price * qty; // prices always come from the catalog, never the browser
+      return { slug: p.slug, name: p.shortName || p.name, karat, metal: clip(it.metal, 40), stone: clip(it.stone, 90), length: clip(it.length, 40), qty, price };
     });
 
     // Reserve the promo atomically so a limited code can't be over-used by simultaneous orders.
@@ -108,7 +110,7 @@ const routes = {
     let orderNumber = "";
     try {
       for (let i = 0; i < 6 && !orderNumber; i++) {
-        const n = "MGH-" + Array.from({ length: 6 }, () => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[randomInt(32)]).join("");
+        const n = "HOG-" + Array.from({ length: 6 }, () => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[randomInt(32)]).join("");
         try {
           await db.collection("orders").insertOne({
             order_number: n, name, email, phone: clip(body.phone, 40), items, subtotal: total, address, note: clip(body.note, 1500),
@@ -125,7 +127,7 @@ const routes = {
 
     const host = req.headers.host, base = clip(body.trackBase, 300);
     const link = base.startsWith("https://" + host) || base.startsWith("http://" + host) ? `${base}?order=${encodeURIComponent(orderNumber)}` : "";
-    await sendMail(email, `Your Melanin Gold House order ${orderNumber}`,
+    await sendMail(email, `Your House of Gold order ${orderNumber}`,
       confirmationHtml({ name, order_number: orderNumber, items, subtotal: total, discount, promoCode }, link)).catch(() => {});
     return [200, { ok: true, order_number: orderNumber, subtotal: total, discount }];
   },
@@ -222,7 +224,7 @@ const patchOrder = async (req, id) => {
   await db.collection("orders").updateOne({ _id }, { $set: set });
   const next = { ...cur, ...set };
   if (next.status === "shipped" && cur.status !== "shipped")
-    await sendMail(cur.email, `Your Melanin Gold House order ${cur.order_number} has shipped`, shippedHtml(next)).catch(() => {});
+    await sendMail(cur.email, `Your House of Gold order ${cur.order_number} has shipped`, shippedHtml(next)).catch(() => {});
   return [200, ser(next)];
 };
 

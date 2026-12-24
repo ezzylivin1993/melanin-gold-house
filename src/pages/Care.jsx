@@ -3,7 +3,7 @@ import useTitle from "../lib/useTitle";
 
 const sizes = [["Under 6\"", "6.5\" with the extender at the first link"], ["6\" – 6.5\"", "6.5\" + 1\" extender (standard)"], ["6.5\" – 7\"", "7.0\" + 1\" extender"]];
 const care = [
-  ["Wear it", "Solid 14k gold doesn’t tarnish or flake. It’s made for everyday wear, showers and workouts included."],
+  ["Wear it", "Solid gold doesn’t tarnish or flake. 24k is pure gold and noticeably softer, so it suits lighter, careful wear. It’s made for everyday wear, showers and workouts included."],
   ["Clean it", "Soak in warm water with a drop of mild soap for 15 minutes, brush gently with a soft toothbrush, rinse and pat dry."],
   ["Store it", "Keep pieces separate in a soft pouch so harder stones don’t scratch gold, and chains don’t tangle."],
   ["Avoid", "Chlorine bleach and pool chlorine can dull gold over time. Remove pieces for heavy lifting or gardening."],
@@ -11,7 +11,7 @@ const care = [
 ];
 
 export default function Care() {
-  useTitle("Care & Sizing", "How to find your bracelet length and care for solid 14k gold and lab-grown diamond jewelry.");
+  useTitle("Care & Sizing", "How to find your bracelet length and care for solid gold and lab-grown diamond jewelry.");
   return (
     <section className="mx-auto max-w-3xl px-5 py-20 md:py-28">
       <p className="eyebrow text-bronze">Care & Sizing</p>

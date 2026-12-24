@@ -5,13 +5,14 @@ import Check from "icon:check";
 import Share from "icon:share-2";
 import Minus from "icon:minus";
 import SaveButton from "../components/SaveButton";
+import SizingGuide from "../components/SizingGuide";
 import useTitle from "../lib/useTitle";
 import { useRecentlyViewed } from "../lib/recent";
 import Reveal from "../lib/Reveal";
 import ProductCard from "../components/ProductCard";
 import { useCart } from "../lib/cart";
 import NotFound from "./NotFound";
-import { productBySlug, PRODUCTS, METALS, MTO_LINE, FTC_NOTE, DIAMOND_SWATCHES, shipWindow, money } from "../data/shop";
+import { productBySlug, PRODUCTS, METALS, MTO_LINE, FTC_NOTE, DIAMOND_SWATCHES, PROMISE, CRAFT_NOTE, KARATS, DEFAULT_KARAT, karatById, karatPrice, shipWindow, money } from "../data/shop";
 
 function Accordion({ title, children, defaultOpen = false }) {
   const [open, setOpen] = useState(defaultOpen);
@@ -48,10 +49,14 @@ function ProductView({ product }) {
   const [sel, setSel] = useState(() => Object.fromEntries(product.selects.map((x) => [x.id, x.id === "metal" ? Math.max(0, METALS.findIndex((m) => m.id === params.get("metal"))) : 0])));
   const [added, setAdded] = useState(false);
   const [qty, setQty] = useState(1);
+  const [karat, setKarat] = useState(() => (KARATS.some((k) => k.id === params.get("karat")) ? params.get("karat") : DEFAULT_KARAT));
+  const price = karatPrice(product.price, karat);
+  const pure = karat === "24k"; // 24k gold only comes in yellow
+  const chooseKarat = (id) => { setKarat(id); if (id === "24k") setSel((v) => ({ ...v, metal: 0 })); };
   const [gift, setGift] = useState("");
   const [copied, setCopied] = useState(false);
   const recent = useRecentlyViewed(product.slug);
-  useTitle(product.shortName || product.name, product.tagline + " Made to order in solid 14k gold.");
+  useTitle(product.shortName || product.name, product.tagline + " Made to order in solid gold.");
 
   // Structured data so search engines can show price and availability.
   useEffect(() => {
@@ -61,7 +66,7 @@ function ProductView({ product }) {
       "@context": "https://schema.org", "@type": "Product",
       name: product.name, description: product.description,
       image: new URL(product.image, window.location.origin).href,
-      brand: { "@type": "Brand", name: "Melanin Gold House" },
+      brand: { "@type": "Brand", name: "House of Gold" },
       offers: { "@type": "Offer", priceCurrency: "USD", price: product.price, availability: "https://schema.org/PreOrder", url: window.location.href },
     });
     document.head.appendChild(el);
@@ -76,8 +81,8 @@ function ProductView({ product }) {
       return x ? x.options[sel[id]] : "";
     };
     add({
-      slug: product.slug, name: product.shortName || product.name, image: product.image, price: product.price,
-      metal: pick("metal"),
+      slug: product.slug, name: product.shortName || product.name, image: product.image, price, karat,
+      metal: `${karat} ${pick("metal")}`,
       stone: [(product.selects.find((x) => x.id === "stone")?.prefix || "") + pick("stone").replace(/ \(.*\)$/, ""),
         ...product.selects.filter((x) => !["metal", "stone", "length"].includes(x.id)).map((x) => `${x.label}: ${x.options[sel[x.id]]}`)].join(" · "),
       length: pick("length"), qty, gift: gift.trim().slice(0, 240),
@@ -123,10 +128,25 @@ function ProductView({ product }) {
           <p className="eyebrow text-bronze">{product.tier}</p>
           <h1 className={`mt-3 font-display leading-tight text-3xl md:text-5xl`}>{product.name}</h1>
           <p className="mt-3 font-display text-lg italic text-ash">{product.tagline}</p>
-          <p className="mt-6 text-2xl">{money(product.price)}<span className="block pt-1 text-sm text-ash">Made to Order — Ships in 3–4 Weeks</span></p>
+          <p className="mt-6 text-2xl">{money(price)}<span className="block pt-1 text-sm text-ash">{karat} gold · Made to Order — Ships in 3–4 Weeks</span></p>
           <p className="mt-6 text-lg leading-relaxed text-ash">{product.description}</p>
 
           <div className="mt-10 space-y-7">
+            <fieldset>
+              <legend className="field-label">Gold karat: <span className="normal-case tracking-normal text-ash">{karat}{karat === DEFAULT_KARAT ? " (base price)" : ""}</span></legend>
+              <div className="grid grid-cols-4 gap-2">
+                {KARATS.map((k) => (
+                  <label key={k.id} className="cursor-pointer">
+                    <input type="radio" name="karat" className="peer sr-only" checked={karat === k.id} onChange={() => chooseKarat(k.id)} />
+                    <span className="flex min-h-12 flex-col items-center justify-center border border-[#8d8a84] px-1 py-1 text-center transition peer-checked:border-obsidian peer-checked:bg-obsidian peer-checked:text-alabaster peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-obsidian">
+                      <span className="font-display text-lg leading-none">{k.label}</span>
+                      <span className="mt-1 text-[0.65rem] leading-none opacity-80">{k.id === DEFAULT_KARAT ? money(product.price) : `+${money(karatPrice(product.price, k.id) - product.price)}`}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+              <p className="mt-2 text-sm text-ash">{karatById(karat).note}</p>
+            </fieldset>
             {product.selects.map((x) => {
               const swatchOf = (o) =>
                 x.id === "metal" ? METALS.find((m) => m.label === o)?.color
@@ -139,8 +159,8 @@ function ProductView({ product }) {
                       <legend className="field-label">{x.label}: <span className="normal-case tracking-normal text-ash">{x.options[sel[x.id]]}</span></legend>
                       <div className="flex flex-wrap gap-3">
                         {x.options.map((o, i) => (
-                          <label key={o} className="cursor-pointer" title={o}>
-                            <input type="radio" name={`sel-${x.id}`} className="peer sr-only" checked={sel[x.id] === i} onChange={() => setSel((v) => ({ ...v, [x.id]: i }))} />
+                          <label key={o} className={`cursor-pointer ${x.id === "metal" && pure && i !== 0 ? "opacity-30" : ""}`} title={o}>
+                            <input type="radio" name={`sel-${x.id}`} className="peer sr-only" checked={sel[x.id] === i} disabled={x.id === "metal" && pure && i !== 0} onChange={() => setSel((v) => ({ ...v, [x.id]: i }))} />
                             <span className="sr-only">{o}</span>
                             <span aria-hidden="true" className="block h-11 w-11 rounded-full border border-obsidian/30 ring-offset-2 ring-offset-alabaster transition peer-checked:ring-2 peer-checked:ring-obsidian peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-obsidian" style={{ background: swatchOf(o) }} />
                           </label>
@@ -155,7 +175,9 @@ function ProductView({ product }) {
                       </select>
                     </>
                   )}
+                  {x.id === "metal" && pure && <p className="mt-2 text-sm text-ash">24k gold is only made in yellow.</p>}
                   {x.hints?.[sel[x.id]] && <p className="mt-2 text-sm text-ash">{x.hints[sel[x.id]]}</p>}
+                  {x.id === "metal" && <SizingGuide />}
                 </div>
               );
             })}
@@ -179,9 +201,12 @@ function ProductView({ product }) {
               <button type="button" className="flex h-12 w-11 items-center justify-center" aria-label="Increase quantity" onClick={() => setQty((q) => Math.min(10, q + 1))}><Plus className="h-3.5 w-3.5" aria-hidden="true" /></button>
             </div>
             <button id="add-to-bag" type="button" onClick={submit} className="btn btn-dark flex-1">
-              {added ? <><Check className="h-4 w-4" aria-hidden="true" /> Added to your bag</> : `Add to Bag · ${money(product.price * qty)}`}
+              {added ? <><Check className="h-4 w-4" aria-hidden="true" /> Added to your bag</> : `Add to Bag · ${money(price * qty)}`}
             </button>
           </div>
+          <ul aria-label="Our promise" className="eyebrow mt-4 grid gap-2 border-y border-stone py-4 text-center !text-[0.66rem] !tracking-[0.16em] sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-stone">
+            {PROMISE.map((t) => <li key={t} className="px-3">{t}</li>)}
+          </ul>
           <div className="mt-3 flex gap-3">
             <SaveButton slug={product.slug} name={product.shortName || product.name} withLabel className="flex-1" />
             <button type="button" onClick={share} className="flex min-h-12 flex-1 items-center justify-center gap-2 border border-obsidian/40 px-5 transition-colors hover:border-obsidian">
@@ -198,6 +223,10 @@ function ProductView({ product }) {
               <ul className="list-disc space-y-2 pl-5">
                 {product.specs.map((t) => <li key={t}>{t}</li>)}
               </ul>
+            </Accordion>
+            <Accordion title="A note on how we build">
+              {CRAFT_NOTE.map((t) => <p key={t} className="mb-3 last:mb-0">{t}</p>)}
+              <p className="mt-3"><Link to="/our-craft" className="link-line">Read our craft story</Link></p>
             </Accordion>
             <Accordion title="Find your length">
               <p>Measure your wrist with a soft tape (or a strip of paper, then a ruler) just above the wrist bone and add about 0.5&quot; for a comfortable fit.</p>
@@ -231,7 +260,7 @@ function ProductView({ product }) {
 
       <div className="sticky bottom-0 z-30 border-t border-stone bg-alabaster/95 p-3 backdrop-blur lg:hidden">
         <button type="button" onClick={submit} className="btn btn-dark w-full">
-          {added ? "Added to your bag" : `Add to Bag · ${money(product.price * qty)}`}
+          {added ? "Added to your bag" : `Add to Bag · ${money(price * qty)}`}
         </button>
       </div>
 

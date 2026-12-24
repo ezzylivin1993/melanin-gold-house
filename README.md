@@ -1,4 +1,4 @@
-# Melanin Gold House
+# House of Gold
 
 Storefront (React + Vite + Tailwind 4) with serverless API routes (`/api/*`) backed by MongoDB. Built for Vercel.
 

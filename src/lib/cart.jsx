@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, useCallback } from "react";
-import { productBySlug } from "../data/shop";
+import { productBySlug, karatPrice, DEFAULT_KARAT } from "../data/shop";
 import { readJson, writeJson } from "./storage";
 
 const CartContext = createContext(null);
@@ -13,7 +13,7 @@ function restore() {
     .map((i) => {
       const p = productBySlug(i?.slug);
       if (!p) return null;
-      return { ...i, price: p.price, image: p.image, qty: Math.max(1, Math.min(10, Number(i.qty) || 1)) };
+      return { ...i, karat: i.karat || DEFAULT_KARAT, price: karatPrice(p.price, i.karat), image: p.image, qty: Math.max(1, Math.min(10, Number(i.qty) || 1)) };
     })
     .filter(Boolean);
 }

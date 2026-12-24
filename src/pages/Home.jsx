@@ -9,7 +9,7 @@ import { PRODUCTS, METALS, TIERS, PRICE_BANDS, money } from "../data/shop";
 const DIAMOND_SWATCHES = [["Emerald Green", "#1F8A5B"], ["Pastel Pink", "#F2B8CB"], ["Canary Yellow", "#F3D44A"], ["Sky Blue", "#8CC8EE"], ["Champagne", "#E3C9A0"], ["Colorless White", "#F4F6F8"]];
 
 const trust = [
-  ["Solid 14k gold", "Never plated, never filled"],
+  ["Solid gold, 14k to 24k", "Never plated, never filled"],
   ["Lab-grown diamonds", "Real diamonds, ethically grown"],
   ["Made in Philadelphia", "Cast, set and finished to order"],
   ["Insured delivery", "Complimentary, signature required"],
@@ -18,14 +18,14 @@ const trust = [
 const FAQ = [
   ["Are the diamonds real?", "Yes. Every stone is a laboratory-grown diamond with the same chemical, physical and optical properties as a mined diamond. We disclose this on every product page, in line with the FTC Jewelry Guides."],
   ["How long does a piece take to make?", "Each piece is made to order in Philadelphia and ships in approximately 3–4 weeks. You’ll see an estimated ship window on every product page and in your bag."],
-  ["Is the gold solid or plated?", "Solid 14k gold in yellow, white or rose. Never plated, never filled, so it is safe for everyday wear, showers included."],
+  ["Is the gold solid or plated?", "Solid gold in 14k, 18k, 22k or 24k, in yellow, white or rose. Never plated, never filled, so it is safe for everyday wear, showers included."],
   ["How do I find my bracelet length?", "Measure your wrist and add about half an inch. Each product page has a length guide, and every bracelet includes a 1-inch extender for adjustment."],
   ["How does payment work?", "You place your order first, then we email a secure payment link. You are never charged until you receive and use that link."],
   ["Can I track my order?", "Yes. Use the Track Order page with your order number and email to see each stage, from workshop to insured delivery."],
 ];
 
 export default function Home() {
-  useTitle("", "Made-to-order fine jewelry in solid 14k gold with lab-grown diamonds in the colors you choose. Designed in Philadelphia, PA.");
+  useTitle("", "Made-to-order fine jewelry in solid gold with lab-grown diamonds in the colors you choose. Designed in Philadelphia, PA.");
   return (
     <>
       {/* Hero */}
@@ -42,7 +42,7 @@ export default function Home() {
             Gold that<br /><em className="text-gold">glows with you.</em>
           </h1>
           <p className="rise rise-3 mt-8 max-w-xl text-lg leading-relaxed text-mist md:text-xl">
-            Made-to-order fine jewelry in solid 14k gold, set with laboratory-grown diamonds in the colors you choose. Designed and finished in Philadelphia.</p>
+            Made-to-order fine jewelry in solid gold, set with laboratory-grown diamonds in the colors you choose. Designed and finished in Philadelphia.</p>
           <div className="rise rise-4 mt-10 flex flex-col gap-4 sm:flex-row">
             <Link to="/shop" className="btn btn-gold">Shop the Collection</Link>
             <Link to="/our-craft" className="btn btn-line text-alabaster">Our Story</Link>
@@ -134,7 +134,7 @@ export default function Home() {
             <Reveal as="li" delay={240} className="bg-stone p-8 md:p-12">
               <p className="font-display text-7xl text-bronze/80">03</p>
               <h3 className="mt-6 text-3xl">Choose your gold</h3>
-              <p className="mt-4 leading-relaxed text-ash">Solid 14k in yellow, white or rose, made to order for you in Philadelphia.</p>
+              <p className="mt-4 leading-relaxed text-ash">Solid gold in 14k, 18k, 22k or 24k, in yellow, white or rose, made to order for you in Philadelphia.</p>
               <ul className="mt-8 flex gap-3">
                 {METALS.map((m) => (
                   <li key={m.id} className="flex items-center gap-2">
@@ -161,13 +161,13 @@ export default function Home() {
             <p className="eyebrow text-gold">The house · Philadelphia, PA</p>
             <h2 className="mt-5 font-display text-4xl leading-tight md:text-6xl">Gold that was made <em className="text-gold">for your glow.</em></h2>
             <p className="mt-8 text-lg leading-relaxed text-mist">
-              Melanin Gold House is a Philadelphia fine jewelry house. We design everyday fine jewelry in solid 14k gold that celebrate rich, radiant skin: low-profile, snag-free and set with color you choose.
+              House of Gold is a Philadelphia fine jewelry house. We design everyday fine jewelry in solid gold that celebrate rich, radiant skin: low-profile, snag-free and set with color you choose.
             </p>
             <p className="mt-5 text-lg leading-relaxed text-mist">
               Every diamond is grown in a laboratory: chemically identical to a mined diamond, ethically sourced and set by hand to order.
             </p>
             <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-mist/25 pt-8">
-              {[["14k", "Solid gold"], ["6", "Diamond colours"], ["3–4 wks", "Made to order"]].map(([a, b]) => (
+              {[["14–24k", "Solid gold"], ["6", "Diamond colours"], ["3–4 wks", "Made to order"]].map(([a, b]) => (
                 <div key={b}>
                   <dt className="font-display text-2xl text-gold md:text-3xl">{a}</dt>
                   <dd className="eyebrow mt-2 !text-[0.62rem] !tracking-[0.18em] text-mist">{b}</dd>
